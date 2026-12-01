@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "Malek Al Jebali",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": -4.76, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "mpu", "top": -101.78, "left": 251.92, "attrs": {} },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "temp",
+      "top": 152.47,
+      "left": 253.68,
+      "attrs": { "temperature": "45" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pullup",
+      "top": 250,
+      "left": 400,
+      "attrs": { "value": "4700" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "mpu:VCC", "esp:3V3", "red", [] ],
+    [ "mpu:GND", "esp:GND.1", "black", [] ],
+    [ "mpu:SDA", "esp:21", "green", [] ],
+    [ "mpu:SCL", "esp:22", "blue", [] ],
+    [ "temp:VCC", "esp:3V3", "red", [] ],
+    [ "temp:GND", "esp:GND.1", "black", [] ],
+    [ "temp:DQ", "esp:4", "green", [] ],
+    [ "pullup:1", "temp:DQ", "orange", [] ],
+    [ "pullup:2", "esp:3V3", "red", [] ]
+  ],
+  "dependencies": {}
+}
