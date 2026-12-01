@@ -31,6 +31,32 @@ Three FreeRTOS queues transfer data between processing stages:
 - `featureQueue`
 - `telemetryQueue`
 
+
+```mermaid
+flowchart TD
+    A["ESP32 + MPU6050 + DS18B20"]
+
+    subgraph RTOS["FreeRTOS Tasks"]
+        B["SensorTask"]
+        C["FeatureTask"]
+        D["InferenceTask"]
+        E["MqttTask"]
+        F["HealthTask"]
+    end
+
+    A --> B
+    B -->|"rawSampleQueue"| C
+    C -->|"featureQueue"| D
+    D -->|"telemetryQueue"| E
+
+    F -.->|"Monitors system counters"| B
+    F -.-> C
+    F -.-> D
+    F -.-> E
+
+    E --> G["Serial Monitor"]
+```
+
 ## Hardware and Technologies
 
 ### Hardware / Simulation
