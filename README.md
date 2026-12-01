@@ -64,7 +64,9 @@ flowchart TD
 - MPU6050 accelerometer and gyroscope
 - DS18B20 temperature sensor
 - Wokwi simulation environment
+### Wokwi Hardware Simulation
 
+![ESP32 motor monitoring circuit](docs/images/wokwi-circuit.png)
 ### Software
 - C++
 - Arduino framework
