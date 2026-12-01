@@ -1,1 +1,2 @@
-ESP32-based FreeRTOS motor condition-monitoring prototype with MPU6050 and DS18B20 sensors, vibration feature extraction, and rule-based fault detection in Wokwi.
+# smart-motor-health-monitor
+Phased FreeRTOS edge condition-monitoring system for virtual industrial motors: classical vibration features, TinyML comparison, MQTT telemetry, and industrial dashboards.
